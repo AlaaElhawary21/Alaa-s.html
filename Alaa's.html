@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبر معلوماتك في مادة الصحة النفسية للمراهقين</title>
+    <style>
+        :root {
+            --bg-pink: #fff0f5; /* بينك ناعم جداً للخلفية */
+            --accent-pink: #ffb6c1; /* بينك للحدود والأزرار */
+            --bg-green: #f2fff7; /* أخضر فاتح جداً ومبهج للبطاقات */
+            --text-dark: #2c3e50;
+            --correct-green: #2ecc71;
+            --wrong-red: #e74c3c;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-pink);
+            color: var(--text-dark);
+            padding: 20px;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        header, footer {
+            background: linear-gradient(135deg, var(--accent-pink), #e0fff0);
+            text-align: center;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border: 2px solid var(--accent-pink);
+        }
+
+        header h1 {
+            font-size: 24px;
+            color: #3a3a3a;
+            margin-bottom: 10px;
+        }
+
+        header h2, footer p {
+            font-size: 18px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .stats-card {
+            background: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid var(--accent-pink);
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .progress-outer {
+            background: #eee;
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-inner {
+            background: linear-gradient(90deg, var(--accent-pink), #2ecc71);
+            width: 0%;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-card {
+            background-color: var(--bg-green);
+            border: 2px solid #bfeaba;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            display: none;
+        }
+
+        .quiz-card.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: #fff;
+            padding: 14px;
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-align: right;
+        }
+
+        .option-btn:hover {
+            border-color: var(--accent-pink);
+            background: #fff0f5;
+        }
+
+        .option-btn.correct {
+            background-color: #d4edda !important;
+            border-color: var(--correct-green) !important;
+            color: #155724;
+            font-weight: bold;
+        }
+
+        .option-btn.wrong {
+            background-color: #f8d7da !important;
+            border-color: var(--wrong-red) !important;
+            color: #721c24;
+        }
+
+        .feedback-area {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            display: none;
+            font-weight: bold;
+        }
+
+        .feedback-area.correct {
+            display: block;
+            background-color: #d4edda;
+            color: #155724;
+            border-right: 5px solid var(--correct-green);
+        }
+
+        .feedback-area.wrong {
+            display: block;
+            background-color: #f8d7da;
+            color: #721c24;
+            border-right: 5px solid var(--wrong-red);
+        }
+
+        .explanation {
+            font-weight: normal;
+            font-size: 14px;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        .next-button {
+            background-color: #fff;
+            border: 2px solid var(--accent-pink);
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            display: none;
+            width: 100%;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .next-button:hover {
+            background-color: var(--accent-pink);
+            color: #fff;
+        }
+
+        .result-view {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 3px solid var(--accent-pink);
+            display: none;
+        }
+
+        .score-num {
+            font-size: 45px;
+            font-weight: bold;
+            color: #ff69b4;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>اختبر معلوماتك في مادة الصحة النفسية للمراهقين</h1>
+        <h2>إعداد Miss Alaa Elhawary</h2>
+    </header>
+
+    <div id="quiz-flow">
+        <div class="stats-card">
+            <div class="stats-row">
+                <span id="lbl-count">السؤال: 1 من 124</span>
+                <span id="lbl-remain">المتبقي: 123</span>
+                <span id="lbl-percent">التقدم: 0%</span>
+            </div>
+            <div class="progress-outer">
+                <div class="progress-inner" id="bar-progress"></div>
+            </div>
+        </div>
+
+        <div id="dynamic-card-placeholder"></div>
+        <button id="btn-next" class="next-button" onclick="moveNext()">السؤال التالي ←</button>
+    </div>
+
+    <div id="result-view" class="result-view">
+        <h2>🎉 مبروك إتمام الاختبار التفاعلي 🎉</h2>
+        <div class="score-num" id="final-score-text">0 / 124</div>
+        <p id="final-comment" style="font-weight: bold; color: #555;"></p>
+    </div>
+
+    <footer>
+        <p>إعداد Miss Alaa Elhawary &copy; 2026</p>
+    </footer>
+</div>
